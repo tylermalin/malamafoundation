@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-base: #0a0e0a;
+  --color-surface: #0f1410;
+  --color-surface-2: #131a14;
+  --color-surface-3: #1b241c;
+  --color-border-soft: #1f2a20;
+  --color-border-mid: #2d3d2e;
+  --color-cream: #e8efe5;
+  --color-muted: #9ba89a;
+  --color-faint: #5f6c5f;
+  --color-lime: #c4f061;
+  --color-lime-dim: #8aa845;
+
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--color-base);
+  color: var(--color-cream);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: #0a0e0a;
+}
+
+/* Eyebrow / mono label */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+/* Serif display headline */
+.display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+}
+.display em {
+  font-style: italic;
+  color: var(--color-lime);
+}
+
+/* Atmospheric hero field: faint dot grid + radial glow */
+.hero-field {
+  background-image:
+    radial-gradient(circle at 78% 28%, rgba(196, 240, 97, 0.10), transparent 42%),
+    radial-gradient(circle at 12% 8%, rgba(138, 168, 69, 0.06), transparent 38%),
+    radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: auto, auto, 26px 26px;
+  background-position: center, center, center;
+}
+
+.fade-edges {
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 35%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 35%, #000 55%, transparent 100%);
+}
+
+/* Hairline divider */
+.rule {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-border-mid) 18%, var(--color-border-mid) 82%, transparent);
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: opacity, transform;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Staggered hero entrance */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  opacity: 0;
+  animation: rise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+/* Card hover lift */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-soft);
+  transition: border-color 0.35s ease, background 0.35s ease, transform 0.35s ease;
+}
+.card:hover {
+  border-color: var(--color-border-mid);
+  background: var(--color-surface-2);
+  transform: translateY(-2px);
+}
+
+a, button { transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .rise { opacity: 1; transform: none; animation: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
